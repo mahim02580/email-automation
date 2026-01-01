@@ -16,11 +16,11 @@ def is_valid_email(email):
 
 print("Starting...")
 try:
-    print("Reading Demo Mail...")
-    with open(os.getenv("DEMO_MAIL_PATH"), encoding="utf-8") as demo_mail:
+    print("Reading Mail...")
+    with open(os.getenv("MAIL_PATH"), encoding="utf-8") as demo_mail:
         demo_mail_txt = demo_mail.read()
 except FileNotFoundError:
-    raise SystemExit("Demo Mail File Not found!")
+    raise SystemExit("Mail File Not found!")
 except Exception as e:
     raise SystemExit(f"Error reading mail template: {e}")
 

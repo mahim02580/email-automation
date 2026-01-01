@@ -34,7 +34,7 @@ SMTP_ADDRESS="smtp.yourserver.com"
 SENDER_EMAIL="your-email@example.com"
 PASSWORD="your_email_password"
 DATA_PATH="./data.xlsx"
-DEMO_MAIL_PATH="./template.txt"
+MAIL_PATH="./template.txt"
 
 
 #### 📊 Excel Format Requirements
