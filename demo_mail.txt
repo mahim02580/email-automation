@@ -1,0 +1,7 @@
+Subject: Invitation.
+
+
+Hello [receiver],
+I am Me, How are you? I hope you are well [receiver],
+I will meet with you at [place] and the time is [time].
+Goodbye [receiver].
