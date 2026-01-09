@@ -7,12 +7,16 @@ import pandas as pd
 from dotenv import load_dotenv
 from email.message import EmailMessage
 
+SENDER_MAIL_QUANTITY = 5
+DELAY_TIME = 5
+
 load_dotenv()
 
 
 def is_valid_email(email):
     pattern = r'^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$'
     return re.match(pattern, email) is not None
+
 
 print("Starting...")
 try:
@@ -33,24 +37,31 @@ except FileNotFoundError:
 except Exception as e:
     raise SystemExit(f"Error reading data: {e}")
 
+# Reading Mails
+
 # Sending mails
 try:
     connection = smtplib.SMTP(os.getenv("SMTP_ADDRESS"), port=587)
     connection.starttls()
-    sender_email = os.getenv("SENDER_EMAIL")
-    password = os.getenv("PASSWORD")
-    try:
-        print("Logging in...")
-        connection.login(sender_email, password)
-    except smtplib.SMTPAuthenticationError:
-        raise SystemExit("LoginError: Invalid Credentials!")
 except socket.gaierror:
     raise SystemExit("⚠️ Check your internet connection!")
 except Exception as e:
     raise SystemExit(f"⚠️ Unexpected Error: {e}!")
 
 print("Sending Mails...")
+
+j = 1
 for i in range(len(data)):
+    if j > SENDER_MAIL_QUANTITY:
+        j = 1
+    sender_email = os.getenv(f"SENDER_EMAIL_{j}")
+    password = os.getenv(f"SENDER_EMAIL_{j}_PASSWORD")
+    j += 1
+    try:
+        connection.login(sender_email, password)
+    except smtplib.SMTPAuthenticationError:
+        raise SystemExit("LoginError: Invalid Credentials!")
+
     mail_subject = demo_mail_txt.split("\n\n")[0].split(":")[1].strip()
     final_mail = demo_mail_txt.split("\n\n")[1]
     for heading, series in list(data.items())[:-1]:
@@ -68,8 +79,8 @@ for i in range(len(data)):
             msg.set_content(final_mail)
             try:
                 connection.send_message(msg)
-                print(f"Sent -> {receiver_email}")
-                time.sleep(5) # Delay to avoid spam issue
+                print(f"Sent -> {receiver_email} via {sender_email}")
+                time.sleep(DELAY_TIME)  # Delay to avoid spam issue
             except Exception as e:
                 print(f"Failed to send to {msg['To']}: {e}")
         else:
